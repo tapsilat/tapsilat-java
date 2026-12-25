@@ -34,6 +34,13 @@ public class ElementsSessionCreateRequest {
     @JsonProperty("save_card")
     private Boolean saveCard;
 
+    /**
+     * {@code pay}: a saved card of the order's customer. The card sheet shows it and asks only for its
+     * CVC. Cannot be combined with {@code save_card: true}.
+     */
+    @JsonProperty("card_id")
+    private String cardId;
+
     public ElementsSessionCreateRequest() {
     }
 
@@ -87,5 +94,13 @@ public class ElementsSessionCreateRequest {
 
     public void setSaveCard(Boolean saveCard) {
         this.saveCard = saveCard;
+    }
+
+    public String getCardId() {
+        return cardId;
+    }
+
+    public void setCardId(String cardId) {
+        this.cardId = cardId;
     }
 }

@@ -93,6 +93,24 @@ class ElementsServiceTest {
     }
 
     @Test
+    void testCreatePaySessionSendsCardIdOnlyWhenSet() throws Exception {
+        httpClient.setResponse(200, "{\"id\":\"es_test_1\",\"client_secret\":\"es_test_1_secret_x\"}");
+
+        ElementsSessionCreateRequest request = new ElementsSessionCreateRequest(ElementsConstants.PURPOSE_PAY);
+        request.setOrderReferenceId("order-ref-1");
+
+        elementsService.createSession(request);
+        assertEquals(Map.of("purpose", "pay", "order_reference_id", "order-ref-1"),
+                bodyOf(httpClient.getCapturedRequest()));
+
+        request.setCardId("card-1");
+
+        elementsService.createSession(request);
+        assertEquals(Map.of("purpose", "pay", "order_reference_id", "order-ref-1", "card_id", "card-1"),
+                bodyOf(httpClient.getCapturedRequest()));
+    }
+
+    @Test
     void testCreateTokenizeSession() throws Exception {
         httpClient.setResponse(200, "{\"id\":\"es_test_1\",\"purpose\":\"tokenize\","
                 + "\"status\":\"requires_payment_method\",\"user_id\":\"user_123\","
