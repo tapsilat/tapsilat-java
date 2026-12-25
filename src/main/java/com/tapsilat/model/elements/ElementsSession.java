@@ -46,9 +46,17 @@ public class ElementsSession {
     @JsonProperty("completed_at")
     private String completedAt;
 
+    /**
+     * The card the session used. For a session created with a {@code card_id}, its {@code id} is that
+     * card and its {@code exp_month} and {@code exp_year} are 0.
+     */
     @JsonProperty("card")
     private ElementsCardSummary card;
 
+    /**
+     * Why the last attempt failed. The code {@code card_unavailable} means the saved card was deleted
+     * after the session was created: nothing was charged and the session is {@code failed}.
+     */
     @JsonProperty("last_error")
     private ElementsError lastError;
 
